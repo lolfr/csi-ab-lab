@@ -1,0 +1,9 @@
+{
+  "records": 996,
+  "good": 993,
+  "bad": 3,
+  "dropped": 4,
+  "seq_gaps": 7,
+  "rate_hz": 100,
+  "frames_emitted": 1000
+}

@@ -1,0 +1,5 @@
+# collector.py, analyze.py, viewer.py, flowstats.py: Python >= 3.10 standard library only.
+# lab/ pipeline and its tests:
+numpy>=1.24
+# tests:
+pytest>=7

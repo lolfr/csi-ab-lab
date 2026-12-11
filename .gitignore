@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# recorded sessions and caches stay local (samples/ is the only committed data)
+sessions/
+lab/cache/
+*.pkl
+*.truth.json.tmp
+.DS_Store
