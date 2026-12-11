@@ -9,3 +9,8 @@ lab/cache/
 *.pkl
 *.truth.json.tmp
 .DS_Store
+# ESP-IDF build outputs; sdkconfig holds Wi-Fi credentials
+firmware/*/build/
+firmware/*/sdkconfig
+firmware/*/sdkconfig.old
+firmware/*/managed_components/

@@ -1,0 +1,28 @@
+menu "CSI UDP emitter (csi-ab-lab)"
+
+    config CSI_COLLECTOR_IP
+        string "Collector IPv4 address"
+        default "192.0.2.10"
+        help
+            IPv4 address of the host running collector.py. Each CSI frame is sent
+            there as one UDP datagram (port CSI_COLLECTOR_PORT in csi_packet.h).
+            The default is a documentation address (RFC 5737): set your own.
+
+    config CSI_SEND_FREQUENCY
+        int "CSI frame rate (Hz)"
+        range 1 255
+        default 100
+        help
+            The ESP pings its gateway at this rate; each reply produces one CSI
+            frame. The value is also written into every frame header (send_freq)
+            so the receiver can compare announced and achieved rates.
+            The sweep in the README used 20, 50 and 100 Hz.
+
+    config CSI_DUMP_SERIAL
+        bool "Also dump CSI as CSV on the serial console (debug)"
+        default n
+        help
+            Upstream esp-csi behaviour. At 100 Hz the UART output blocks the
+            callback and distorts the measurement: keep it off for experiments.
+
+endmenu

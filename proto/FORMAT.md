@@ -37,14 +37,13 @@ CsiFrame(seq=0x01020304, local_timestamp=0x05060708, rssi=-50, n_sub=4,
 → 314953430403020108070605ce04320001ff02fe03fd04fc
 ```
 
-### Firmware side (not in this repository)
+### Firmware side
 
-The emitter is a fork of Espressif's `esp-csi` running on an ESP32-S3. Its
-`csi_packet.h` mirrors this table with `_Static_assert(offsetof(...))` on every
-field, so a layout drift fails the firmware build rather than the measurement.
-The fork
-lives on a machine that is not part of this export; see "Status & limitations"
-in the README.
+The emitter is [`firmware/csi_udp_emitter/`](../firmware/csi_udp_emitter/), a modified
+Espressif `esp-csi` example for the ESP32-S3. Its `main/csi_packet.h` mirrors this table with
+`_Static_assert(offsetof(...))` on every field, so a layout drift fails the firmware build
+rather than the measurement. `proto/proto_check.c` compiles that same header on the host, and
+`tests/test_firmware_contract.py` requires its output to match `pack_frame()` byte for byte.
 
 ## 2. Session file (`.bin`) written by the collector
 
